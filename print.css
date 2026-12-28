@@ -1,6 +1,6 @@
 /* 기술 포트폴리오 인쇄용 스타일 — A4 가로(297×210mm). 코드 블록 색상은 codeview.css */
 @page { size: A4 landscape; margin: 0; }
-:root { --paper:#f4f2ea; --ink:#22261e; --muted:#5d6155; --line:#d3d4c8; --accent:#a53e25; --card:#ebe8dd; --dark:#1b1d18; }
+:root { --paper:#fff; --ink:#1b1e1c; --muted:#59605b; --line:#dfe2df; --accent:#2a6a45; --card:#f5f5f3; --dark:#151715; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { margin: 0; background: #8a8c84; }
 body { font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.6; word-break: keep-all; }
@@ -276,3 +276,42 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 
 /* 외부 에셋 출처 */
 .credit{font-size:8.5pt;color:#6b6e63;margin-top:3mm}
+
+/* ---- 새 사이트 디자인에 맞춤 (2026-12-28): 흰 바탕, 초록 한 가지, 상자·번호·칩 없음 ---- */
+.eyebrow { font-size: 9.5pt; font-weight: 500; letter-spacing: 0; color: var(--muted); text-transform: none; }
+.ph h2 { font-size: 24pt; margin-top: 0; }
+.ph.slim h2 { font-size: 18pt; margin-top: .5mm; }
+.psub { font-size: 10.5pt; color: var(--muted); margin-top: .6mm; }
+.pfoot { border-top: 0; }
+.pfoot i { margin: 0 2.5mm; }
+.links { display: flex; flex-wrap: wrap; gap: 1mm 5mm; font-size: 9.2pt; }
+/* 표지 */
+.cover-top { grid-template-columns: minmax(0, 1fr) 148mm; }
+.cover h1 { display: block; font-size: 25pt; line-height: 1.35; margin: 0 0 6mm; white-space: nowrap; }
+.cover .sub { font-size: 11.5pt; line-height: 1.75; color: var(--ink); margin: 0; }
+.cover-shots { grid-template-columns: 1fr 1fr; gap: 4mm 3mm; }
+.cover-shots .frame img { object-fit: cover; }
+.cover-shots figcaption { position: static; background: none; color: var(--muted); padding: 0; margin-top: 1.2mm; font-size: 8.5pt; font-weight: 400; }
+.cover-bar { border-top: 1px solid var(--line); }
+/* 한눈에 보기 */
+.facts { display: grid; grid-template-columns: 26mm 1fr; margin: 0 0 6mm; font-size: 10pt; line-height: 1.7; }
+.facts dt, .facts dd { margin: 0; padding: 1.8mm 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts b { margin-right: 1.5mm; }
+.plist th { border-bottom: 1px solid var(--ink); }
+.plist td small, .plist .pg { color: var(--accent); }
+/* 작품 소개 */
+.pg-proj .col-l .meta { margin-top: 4.5mm; padding: 0; font-size: 9.3pt; gap: 1.1mm 3mm; grid-template-columns: 15mm 1fr; }
+.features { list-style: none; padding-left: 0; }
+/* 장면·문제 해결 */
+.scene figcaption span::before { content: ""; }
+.story4 div { border-top: 1px solid var(--line); }
+.story dt, .story4 dt { color: var(--muted); font-weight: 600; }
+.frame-box, .frame-end { border-color: var(--line); }
+.dg-fig { background: #fff; }
+.feedback { gap: 4mm; }
+.feedback li { border-left: 0; padding-left: 0; }
+.fb-state, .fb-state.done { border: 0; background: none; padding: 0; font-size: 8.2pt; vertical-align: 0; }
+.fb-state { color: #6b4e0c; } .fb-state.done { color: var(--accent); }
+.method-list code, .pg-code p code { background: #eef1ee; }
+.cover-shots .frame { aspect-ratio: 16 / 9 !important; }

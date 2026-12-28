@@ -1,6 +1,9 @@
 /* ---------- 렌더링 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 화면 표시용: 가운뎃점 나열은 쉼표로, 태그는 영문 기술 이름만
+const plain = v => esc(String(v).replace(/ · /g, ', '));
+const tech = p => p.tags.filter(t => !/[가-힣]/.test(t)).join(', ');
 const tagsHTML = tags => '<div class="tags">' + tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>';
 /*
  * 직무별 보기: 주소에 ?track=cpp 또는 ?track=unity 를 붙이면 그 분야 작품이 먼저 나옵니다(다른 작품도 함께 표시).
@@ -13,22 +16,17 @@ const sorted = [...projects].sort((a, b) =>
 function renderWorks() {
   const featured = sorted.filter(p => p.tier === 'main');
   const rest = sorted.filter(p => p.tier !== 'main');
-  $('#featured-list').innerHTML = featured.map((p, i) =>
+  $('#featured-list').innerHTML = featured.map(p =>
     '<article class="featured project" data-category="' + p.category + '">' +
-      '<div class="feature-visual">' + (p.image ? '<img src="' + esc(p.cardImage || p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy">' : '') +
-        '<span class="visual-label">' + String(i + 1).padStart(2, '0') + ' — ' + esc(p.title.toUpperCase()) + '</span></div>' +
-      '<div class="feature-copy">' + (p.award ? '<span class="award">' + esc(p.award) + '</span>' : '') + (p.activity ? '<span class="activity">' + esc(p.activity) + '</span>' : '') + tagsHTML(p.tags) +
-        '<h3>' + esc(p.title) + '</h3><p class="feature-sub">' + esc(p.subtitle) + '</p><p>' + esc(p.summary) + '</p>' +
-        '<dl class="feature-role"><dt>기간</dt><dd>' + esc(p.period) + '</dd><dt>담당</dt><dd>' + esc(p.role) + '</dd></dl>' +
-        '<button class="text-button" data-project="' + p.id + '">구현과 담당 역할 보기 <span>↗</span></button></div></article>').join('');
-  $('#project-list').innerHTML = rest.map((p, i) =>
+      '<button class="feature-visual" data-project="' + p.id + '" tabindex="-1" aria-hidden="true">' + (p.image ? '<img src="' + esc(p.cardImage || p.image) + '" alt="" loading="lazy">' : '') + '</button>' +
+      '<div class="feature-copy"><h3>' + esc(p.title) + '</h3><p class="feature-sub">' + plain(p.subtitle) + '</p><p>' + esc(p.summary) + '</p>' +
+        '<dl class="feature-role">' + (p.award ? '<dt>성과</dt><dd>' + plain(p.award) + '</dd>' : '') + '<dt>역할</dt><dd>' + plain(p.tldr[0][1]) + '</dd><dt>기술</dt><dd>' + esc(tech(p)) + '</dd><dt>기간</dt><dd>' + esc(p.period) + '</dd></dl>' +
+        '<button class="text-button" data-project="' + p.id + '">자세히 보기</button></div></article>').join('');
+  $('#project-list').innerHTML = rest.map(p =>
     '<article class="project project-row" data-category="' + p.category + '">' +
-      '<span class="project-number">' + String(featured.length + i + 1).padStart(2, '0') + '</span>' +
       '<button class="row-thumb" data-project="' + p.id + '" tabindex="-1" aria-hidden="true">' + (p.image ? '<img src="' + esc(p.cardImage || p.image) + '" alt="" loading="lazy">' : '') + '</button>' +
-      '<div class="project-title">' + tagsHTML(p.tags) + '<h3>' + esc(p.title) + '</h3><p>' + esc(p.subtitle) + '</p>' +
-        (p.award ? '<span class="award small">' + esc(p.award) + '</span>' : '') + '</div>' +
-      '<div class="project-desc"><p>' + esc(p.summary) + '</p><span class="caption">' + esc(p.period) + ' · ' + esc(p.team) + '</span></div>' +
-      '<button class="round-button" data-project="' + p.id + '" aria-label="' + esc(p.title) + ' 상세 보기">↗</button></article>').join('');
+      '<div class="project-title"><h3><button data-project="' + p.id + '">' + esc(p.title) + '</button></h3><p>' + esc(p.summary) + '</p></div>' +
+      '<div class="project-desc">' + (p.award ? '<b>' + esc(p.award) + '</b>' : '') + '<span>' + esc(tech(p)) + '</span><span>' + plain(p.team) + '</span><span>' + esc(p.period.replace(/ \(.*/, '')) + '</span></div></article>').join('');
   const count = projects.length;
   $('#count-all').textContent = count;
   $('#count-unity').textContent = projects.filter(p => p.category === 'unity').length;
@@ -100,17 +98,15 @@ function excerptHTML(x, open) {
 
 function detailHTML(p) {
   const s = p.story;
-  return tagsHTML(p.tags) +
-    '<h2 class="detail-title" id="detail-title">' + esc(p.title) + '</h2><p class="detail-intro">' + esc(p.summary) + '</p>' +
-    (p.award ? '<p class="award">' + esc(p.award) + '</p>' : '') + (p.activity ? '<p class="activity">' + esc(p.activity) + '</p>' : '') +
-    (p.tldr ? '<dl class="tldr">' + p.tldr.map(t => '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>').join('') + '</dl>' : '') +
-    '<div class="detail-meta">' + field('개발 기간', p.period) + field('팀 구성', p.team) + field('플랫폼', p.platform) + field('담당 범위', p.role, true) + '</div>' +
+  return '<h2 class="detail-title" id="detail-title">' + esc(p.title) + '</h2><p class="detail-intro">' + esc(p.summary) + '</p>' +
+    '<dl class="spec">' + [[p.tldr[1][0].replace('핵심 ', ''), p.tldr[1][1]], ['활동', p.activity], ['담당', p.role], ['기술', tech(p)], ['기간', p.period], ['팀', p.team], ['플랫폼', p.platform], ['자료', p.tldr[2] && p.tldr[2][1]]]
+      .filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + plain(r[1]) + '</dd>').join('') + '</dl>' +
     (p.clip ? clipHTML(p.clip) : p.videos ? videoEmbed(p.videos, p.videoStart) : (p.image ? figures([[p.image, p.imageAlt]]) : '')) +
-    (p.links.length ? '<div class="detail-links">' + p.links.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗</a>').join('') + '</div>' : '') +
+    (p.links.length ? '<div class="detail-links">' + p.links.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0].replace(/ · (.+)/, ' ($1)')) + '</a>').join('') + '</div>' : '') +
     block('핵심 구현', '<ul class="feature-list">' + p.features.map(f => '<li><strong>' + esc(f[0]) + '</strong><br>' + esc(f[1]) +
       (f[2] ? '<figure class="detail-figure feature-shot"><img src="' + esc(f[2]) + '" alt="' + esc(f[3] || f[0]) + '" loading="lazy"><figcaption>' + esc(f[3] || '') + '</figcaption></figure>' : '') + '</li>').join('') + '</ul>') +
-    block('구조 한눈에 보기', (p.diagrams || []).map(diagramHTML).join('')) +
-    block('플레이 피드백 → 개선', feedbackHTML(p.feedback)) +
+    block('구조', (p.diagrams || []).map(diagramHTML).join('')) +
+    block('플레이 피드백과 개선', feedbackHTML(p.feedback)) +
     (s ? block('문제 해결 사례', '<dl class="story"><dt>문제</dt><dd>' + esc(s.problem) + '</dd><dt>원인</dt><dd>' + esc(s.cause) + '</dd><dt>해결</dt><dd>' + esc(s.fix) + '</dd><dt>검증</dt><dd>' + esc(s.result) + '</dd></dl>' + figures(s.images) + (s.diagram ? diagramHTML(s.diagram) : '')) : '') +
     block('역할과 협업', p.collaboration ? '<p>' + esc(p.collaboration) + '</p>' : '') +
     block('코드 발췌', excerptHTML(p.excerpt, false) + (p.extraExcerpts || []).map(x => excerptHTML(x, false)).join('')) +
@@ -144,7 +140,7 @@ $('#prev-project').addEventListener('click', () => stepProject(-1));
 $('#next-project').addEventListener('click', () => stepProject(1));
 $('#copy-link').addEventListener('click', async e => {
   const btn = e.currentTarget, url = location.origin + location.pathname + location.search + '#' + currentId;
-  try { await navigator.clipboard.writeText(url); btn.textContent = '복사됨 ✓'; }
+  try { await navigator.clipboard.writeText(url); btn.textContent = '복사됨'; }
   catch { prompt('이 주소를 복사하세요', url); }
   setTimeout(() => { btn.textContent = '링크 복사'; }, 1500);
 });
