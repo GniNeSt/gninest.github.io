@@ -158,7 +158,6 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 
 @media print { html, body { background: none; } .page { margin: 0; } }
 
-/* ---- 2차 조정 ---- */
 .cover { align-items: center; }
 .cover-l { justify-content: center; }
 .cover-bottom { margin-top: 16mm; justify-content: flex-start; gap: 14mm; }
@@ -193,8 +192,7 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 .lane li b { font-family: inherit; font-size: 8.6pt; }
 .lane li b code { font-family: Consolas, "D2Coding", monospace; font-size: 8.4pt; }
 
-/* ---- 3차 조정: 표지 · 작품 소개 쪽 여백 재배치 ---- */
-/* 표지: 위는 소개 + 대표 이미지(큰 1장 + 작은 3장), 아래는 연락처 막대 */
+/* 표지 배치 */
 .cover { display: flex; flex-direction: column; padding: 18mm 16mm 14mm; }
 .cover .pfoot { display: none; }
 .cover-top { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 160mm; gap: 14mm; align-items: center; }
@@ -215,7 +213,7 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 .qr-inline .qr { padding: 1.5mm; }
 .qr-inline .qr img { width: 19mm !important; height: 19mm !important; }
 
-/* 작품 소개: 제목 옆에 태그, 왼쪽은 이미지·요약·기본 정보, 오른쪽은 핵심 구현만 (글 간격 넉넉하게) */
+/* 작품 소개 배치 */
 .title-row { display: flex; align-items: center; gap: 5mm; flex-wrap: wrap; margin-top: 1.2mm; }
 .title-row h2 { margin-top: 0; }
 .title-row .tags { margin-top: .8mm; }
@@ -232,7 +230,7 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 .minor-grid .features { gap: 2.6mm; line-height: 1.62; }
 .minor-grid .meta { gap: .8mm 3mm; }
 .minor-grid .frame { aspect-ratio: 2.7 / 1; }
-/* 컬링 비교: 이미지 폭을 열 폭에 맞춰 캡션·쪽 여백과 좌우 정렬 */
+/* 컬링 비교 */
 .compare { grid-template-columns: minmax(0, 1fr) 24mm minmax(0, 1fr); gap: 5mm; align-items: center; }
 .compare .frame { width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; }
 .code-grid { grid-template-columns: 86mm 1fr; }
@@ -277,7 +275,6 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 /* 외부 에셋 출처 */
 .credit{font-size:8.5pt;color:#6b6e63;margin-top:3mm}
 
-/* ---- 새 사이트 디자인에 맞춤 (2026-12-28): 흰 바탕, 초록 한 가지, 상자·번호·칩 없음 ---- */
 .eyebrow { font-size: 9.5pt; font-weight: 500; letter-spacing: 0; color: var(--muted); text-transform: none; }
 .ph h2 { font-size: 24pt; margin-top: 0; }
 .ph.slim h2 { font-size: 18pt; margin-top: .5mm; }

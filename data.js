@@ -1,21 +1,7 @@
-/*
- * 포트폴리오 내용 데이터 (사이트와 인쇄용 PDF가 함께 사용)
- * - 내용 근거: CLAUDE_PORTFOLIO_TECH_AUDIT.md(코드·Git 검토)와 사용자 확인 사항.
- * - 값이 빈 문자열/빈 배열이면 화면에 그리지 않습니다(빈칸을 노출하지 않음).
- * - tier: 'main'은 대표작(상단 카드), 'sub'는 목록. order가 작을수록 먼저 표시.
- * - clip: 저장소에 넣은 짧은 세로 영상 [mp4, 포스터, 설명]. nextTitle: '회고' 대신 쓸 제목. credit: 외부 에셋 출처(지우지 마세요).
- * - 코드 발췌는 excerpts.js에 있습니다(excerpt: EXCERPTS.작품id).
- */
-/*
- * 공개 연락처 — 이 사이트와 저장소는 누구나 볼 수 있습니다(GitHub Pages는 공개 저장소).
- * - 공개해도 되는 값만 넣으세요: 구직용 이메일, GitHub 주소 정도.
- * - 전화번호·주소·생년월일, 그리고 그런 정보가 들어간 이력서 PDF 링크는 넣지 마세요.
- *   한 번 커밋하면 나중에 지워도 Git 기록에 남습니다. 전화번호는 회사에 직접 내는 이력서에만 적으세요.
- * - 값이 비어 있으면 "연락처는 지원 서류에 기재"라는 안내만 표시됩니다.
- */
+/* 작품과 연락처 데이터 */
 const CONTACT = {
-  email: 'octhj@naver.com',  // 구직용 공개 이메일
-  github: ''  // 예: https://github.com/아이디
+  email: 'octhj@naver.com',
+  github: ''
 };
 
 /* 메탈슬러그 영상 2개를 이어서 반복 재생 (YouTube 재생목록 + loop) */
@@ -29,7 +15,7 @@ const projects = [
     award: '게임핑 10분게임 콘테스트(그때 그 게임편) 3등 · 총점 77.177점',
     activity: 'STOVE 인디 지원 선정 · 제9회 일러스타 페스 인디 부스 체험 전시 (2025.10.03–04, KINTEX)',
     image: 'assets/hellodita-feed.jpg', imageAlt: 'HelloDita 플레이 화면 — 펫이 있는 방과 도구 버튼',
-    cardImage: 'assets/hellodita-title.jpg', // 사이트 목록·대표 카드에만 쓰는 대표 이미지(타이틀 화면). 상세 내용과 PDF 소개 쪽은 image를 씁니다.
+    cardImage: 'assets/hellodita-title.jpg',
     tldr: [['내 역할', '2인 팀 리더 · 콘셉트·시스템 설계·Unity 개발·아트·배포'], ['핵심 성과', '게임핑 10분게임 콘테스트 3등 · 일러스타 페스 체험 전시 · 미니게임 6종을 공통 구조로 통합'], ['증빙', '플레이 페이지 · 플레이 영상 · 수상 발표 캡처 · 전시 부스 사진']],
     excerpt: EXCERPTS.hellodita,
     summary: '진로 고민을 다마고치 형식에 담은 내러티브 게임. 미니게임 6종과 펫 상태, 메신저 대화를 Unity로 구현해 약 두 달 만에 완성했습니다.',
@@ -46,8 +32,7 @@ const projects = [
     code: ['IMinigame · MinigameDirector — 미니게임 실행 흐름', 'PetStats · PetRulesEngine · GameElapsedTimer — 상태·시간 규칙', 'ChatScenarioProfile · ChatScenarioDirector · ChatUIManager — 대화', 'AchievementEvents · AchievementManager — 업적'],
     story: null,
     collaboration: '2인 팀의 리더로 방향을 정하고 개발 전반을 맡았습니다. 미니게임 구성, 채팅 대사, UI 종류, 상호작용 콘텐츠의 세부 기획은 팀원이 담당했습니다.',
-    method: '핵심 코드를 직접 작성한 뒤 AI로 리뷰·수정했습니다.',
-    // 세 번째 값은 PDF에서만 쓰는 원본 사진(private/ 폴더, 저장소에 올리지 않음). 없으면 두 번째 값의 사이트용 이미지를 씁니다.
+    method: '코드는 직접 작성했고, 막히는 부분은 GPT에 채팅으로 물어 첨삭을 받았습니다. 프로젝트를 AI에 연결해 쓰지는 않았습니다.',
     evidenceImages: [['assets/hellodita-award.jpg', '게임핑 10분게임 콘테스트 결과 발표 화면 (3등, 총점 77.177점)'], ['assets/hellodita-booth.jpg', '제9회 일러스타 페스 STOVE 인디 부스 (2025.10.03–04, KINTEX)', 'private/hellodita-booth.jpg']],
     next: '심사평에서 스토리 개연성, 반복 구조, 미니게임·인터랙션 완성도가 아쉬운 점으로 지적됐습니다.',
     links: [['플레이 · PLAYINIT', 'https://playinit.net/games/ditacomolita'], ['플레이 영상', 'https://youtu.be/JLEUmAh-7zA']]
@@ -86,7 +71,6 @@ const projects = [
     links: [['플레이 영상', 'https://youtu.be/jawLBCFsNAY']]
   },
   {
-    // 근거: C:\Dev\Carden\Docs\Portfolio (비공개). 10층 이후 보스·이야기·16층 아래 내용은 공개하지 않습니다. 출시 성과로 읽히는 표현도 쓰지 않습니다.
     id: 'cardun', tier: 'main', order: 3, category: 'unity',
     title: 'Cardun (카르둔)', subtitle: '개발 중 · 턴제 카드 던전 탐험',
     tags: ['Unity 6', 'C#', '1인 개발', 'AI 활용'],
@@ -123,7 +107,7 @@ const projects = [
     excerpt: EXCERPTS.lyria,
     summary: '원소마다 다른 규칙을 가진 마법서를 책장에 정리하는 퍼즐. 규칙 판정과 위반 피드백을 구현했습니다.',
     period: '2025.01.20 – 2025.03.05', team: '2인 (기획 1 · 프로그래밍 1)', platform: 'PC · Web',
-    videos: ['Ld0Yu-ibStg'], videoStart: 70, // 기존 공유 링크(&t=70s)와 같은 지점부터 재생
+    videos: ['Ld0Yu-ibStg'], videoStart: 70,
     role: 'Unity 프로그래밍 전체, 캐릭터 디자인·로고·UI. 팀원(팀 리더)이 문서로 전달한 레벨 디자인을 단계 데이터와 씬 배치로 구현',
     features: [
       ['원소별 규칙 판정', '각 책에서 2D 레이를 쏴 범위 안의 책 종류를 검사합니다. 불↔물·불↔풀 인접 금지, 풀은 물이나 흙이 필요, 흙은 주변 불과 물의 개수가 같아야 합니다.', 'assets/lyria-rules.jpg', '단계별 규칙 목록과 선택한 책'],
@@ -135,7 +119,6 @@ const projects = [
     story: null,
     collaboration: '팀원이 아이디어, 팀 리더, 퍼즐 레벨 디자인을 맡았고, 저는 Unity 개발 전체와 아트·UI를 맡았습니다.',
     method: '', evidenceImages: [],
-    // PDF(기술서)에만 넣는 사진. private/ 폴더는 저장소에 올리지 않으며, 사이트에서는 쓰지 않습니다.
     pdfOnlyImages: [['private/lyria-award.webp', 'BUD 게임 콘테스트 최우수상(2등) 시상']],
     next: '대사와 진행이 코드에 직접 들어 있어, 데이터로 분리하고 판정을 이벤트 기반으로 바꾸는 것을 다음 개선 방향으로 보고 있습니다.',
     links: [['플레이 · itch.io', 'https://gninest.itch.io/ly'], ['플레이 영상', 'https://www.youtube.com/watch?v=Ld0Yu-ibStg'], ['작품 소개', 'https://mandlemandle.com/projects/e9dca2']]
@@ -211,8 +194,8 @@ const projects = [
       ['위험과 과부하', '위험 노드에 닿으면 경로가 끝나고 위험 노드가 늘어나며, 누적 8회면 잠시 입력이 막히는 과부하가 걸립니다.']
     ],
     code: [], story: null, collaboration: '', method: '', evidenceImages: [],
-    next: '원본 소스는 남아 있지 않아, 피드백을 반영한 리메이크를 Unity 6로 새로 만들고 있습니다.',
-    // itch.io 댓글에서 받은 피드백 → 리메이크(Horiverti_Reboot, 진행 중)에서의 대응. done=true는 리메이크에 구현됨, false는 설계 단계
+    next: '원본 소스가 남아 있지 않아 Unity 6로 다시 만들기 시작했습니다. 공격 범위 표시와 적 공격 예고까지 넣었고, 지금은 리소스 제작 문제로 보류 중입니다.',
+    // [댓글, 대응, 구현 여부]
     feedback: [
       ['이 게임엔 필승법이 존재해!', '저도 후반이 같은 전략의 반복이 된다고 느낀 부분. 스테이지별 고정 보스 3종과 강화 선택(로그라이크식), 회로판·파츠의 무작위 구성으로 반복 플레이에 변화를 줌', false],
       ['스킬·규칙 설명이 게임 안에 부족하다', '충전된 회로의 공격 범위를 미리 보여 주는 윤곽선과, 공격 형태(직선·원형·부채꼴)를 HUD에 표시', true],

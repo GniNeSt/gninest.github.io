@@ -1,7 +1,6 @@
 /* ---------- 렌더링 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// 화면 표시용: 가운뎃점 나열은 쉼표로, 태그는 영문 기술 이름만
 const plain = v => esc(String(v).replace(/ · /g, ', '));
 const tech = p => p.tags.filter(t => !/[가-힣]/.test(t)).join(', ');
 const tagsHTML = tags => '<div class="tags">' + tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>';
@@ -57,7 +56,7 @@ function videoEmbed(ids, start) {
     (multi ? '<p class="detail-note">영상 ' + ids.length + '개가 이어서 재생되고 끝나면 처음부터 반복됩니다.</p>' : '');
 }
 
-// 저장소에 넣은 짧은 세로 영상 [mp4, 포스터, 설명]
+// 짧은 세로 영상 [mp4, 포스터, 설명]
 function clipHTML(c) {
   return '<figure class="clip"><video controls muted loop playsinline preload="none" poster="' + esc(c[1]) + '" src="' + esc(c[0]) + '" aria-label="' + esc(c[2]) + '"></video><figcaption>' + esc(c[2]) + '</figcaption></figure>';
 }
@@ -82,7 +81,7 @@ function methodHTML(m) {
   return '<p>' + rich(m[0]) + '</p>' + (m.length > 1 ? '<ul class="method-list">' + m.slice(1).map(x => '<li>' + rich(x) + '</li>').join('') + '</ul>' : '');
 }
 function block(title, inner) { return inner ? '<section class="detail-block"><h4>' + title + '</h4>' + inner + '</section>' : ''; }
-// 코드 발췌: 사이트에서는 접힌 상태(<details>)로 보여 줍니다. (인쇄용 print.js에는 펼친 상태로 같은 내용을 그립니다)
+// 코드 발췌: 사이트에서는 접힌 상태(<details>)로 보여 줍니다. 
 function excerptHTML(x, open) {
   if (!x) return '';
   // 코드 창은 codeview.js가 그립니다(VS 다크 테마·원본 줄 번호). ▶ 설명은 블록마다 아래에 번호 목록으로 붙습니다.

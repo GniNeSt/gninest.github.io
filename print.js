@@ -1,6 +1,5 @@
 /*
  * 기술 포트폴리오(PDF) 렌더링 — data.js·excerpts.js의 내용을 A4 가로 페이지로 배치합니다.
- * 내용을 고칠 때는 data.js / excerpts.js만 고치면 사이트와 PDF에 함께 반영됩니다.
  * 쪽 구성: 표지 → 한눈에 보기 → 작품별(소개 · 장면/문제 해결 · 코드) → 그 밖의 작품 → 교육·연락처
  */
 const SITE = 'https://gninest.github.io/';
@@ -19,7 +18,6 @@ const page = (cls, inner, label) => {
 };
 const link = (href, text) => '<a href="' + esc(href) + '">' + esc(text) + '</a>';
 const plain = (href, inner) => '<a class="plain" href="' + esc(href) + '">' + inner + '</a>';
-// 표시용: 가운뎃점 나열은 쉼표로, 기술은 태그 중 영문 이름만 (사이트 portfolio.js와 같은 규칙)
 const commas = v => esc(String(v).replace(/ · /g, ', '));
 const tech = p => p.tags.filter(t => !/[가-힣]/.test(t)).join(', ');
 const spec = p => '<dl class="meta">' +
@@ -32,9 +30,8 @@ const features = list => '<ul class="features">' + list.map(f =>
 const fig = (src, cap, cls) => '<figure class="' + (cls || '') + '"><div class="frame"><img src="' + esc(src) + '" alt=""></div>' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
 const numCap = (i, title, text) => '<strong>' + esc(title) + '</strong>' + (text ? '<span>' + esc(text) + '</span>' : '');
 const head = (eyebrow, title, slim) => '<header class="ph' + (slim ? ' slim' : '') + '">' + (eyebrow ? '<p class="eyebrow">' + eyebrow + '</p>' : '') + '<h2>' + esc(title) + '</h2></header>';
-// 증빙 이미지: 세 번째 값(private/ 원본)이 있으면 그것을, 파일이 없으면 사이트용 이미지를 씁니다.
+// 증빙 이미지
 const evidenceFig = (e, i) => '<figure class="evidence e' + (i + 1) + '"><div class="frame"><img src="' + esc(e[2] || e[0]) + '" alt="" data-fallback="' + esc(e[0]) + '"></div><figcaption>' + esc(e[1]) + '</figcaption></figure>';
-// PDF 전용 사진(수상 사진 등, private/ 폴더): 작품 소개 쪽 오른쪽 아래에 둡니다.
 const pdfOnly = p => (p.pdfOnlyImages || []).map(e => '<figure class="intro-evidence pdf-only"><div class="frame"><img src="' + esc(e[0]) + '" alt=""></div><figcaption><strong>수상 증빙</strong>' + esc(e[1]) + '</figcaption></figure>').join('');
 const dgFig = id => DIAGRAMS[id] ? '<figure class="dg-fig">' + DIAGRAMS[id]() + '</figure>' : '';
 // 플레이 피드백 → 개선 [피드백, 대응, 구현 여부]
@@ -178,8 +175,7 @@ html += page('closing',
   '<p class="note">모작(별의 커비, 메탈슬러그, Delver)의 원작 리소스와 외부 에셋 저작권은 각 원저작자에게 있습니다.</p>');
 
 document.getElementById('book').innerHTML = html;
-// private/ 원본이 없으면(다른 PC 등) 사이트용 이미지로 바꿉니다.
-// PDF 전용 사진(private/)이 없는 환경이면 그 칸을 통째로 뺍니다.
+// 이미지가 없을 때의 대체 처리
 document.querySelectorAll('.pdf-only img').forEach(img => img.addEventListener('error', () => img.closest('figure').remove()));
 document.querySelectorAll('img[data-fallback]').forEach(img => img.addEventListener('error', () => { if (img.src !== new URL(img.dataset.fallback, location.href).href) img.src = img.dataset.fallback; }));
 // 가운뎃점(·) 앞뒤에서 줄이 바뀌지 않게 단어 결합 문자(U+2060)를 넣습니다. 코드 창 안은 건드리지 않습니다.
