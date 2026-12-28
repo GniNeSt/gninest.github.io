@@ -3,6 +3,7 @@
  * - 내용 근거: CLAUDE_PORTFOLIO_TECH_AUDIT.md(코드·Git 검토)와 사용자 확인 사항.
  * - 값이 빈 문자열/빈 배열이면 화면에 그리지 않습니다(빈칸을 노출하지 않음).
  * - tier: 'main'은 대표작(상단 카드), 'sub'는 목록. order가 작을수록 먼저 표시.
+ * - clip: 저장소에 넣은 짧은 세로 영상 [mp4, 포스터, 설명]. nextTitle: '회고' 대신 쓸 제목. credit: 외부 에셋 출처(지우지 마세요).
  * - 코드 발췌는 excerpts.js에 있습니다(excerpt: EXCERPTS.작품id).
  */
 /*
@@ -31,7 +32,7 @@ const projects = [
     cardImage: 'assets/hellodita-title.jpg', // 사이트 목록·대표 카드에만 쓰는 대표 이미지(타이틀 화면). 상세 내용과 PDF 소개 쪽은 image를 씁니다.
     tldr: [['내 역할', '2인 팀 리더 · 콘셉트·시스템 설계·Unity 개발·아트·배포'], ['핵심 성과', '게임핑 10분게임 콘테스트 3등 · 일러스타 페스 체험 전시 · 미니게임 6종을 공통 구조로 통합'], ['증빙', '플레이 페이지 · 플레이 영상 · 수상 발표 캡처 · 전시 부스 사진']],
     excerpt: EXCERPTS.hellodita,
-    summary: '진로 고민을 다마고치 형식에 담은 내러티브 게임. 여러 미니게임·상태·대화 시스템을 하나의 흐름으로 묶어 완성했습니다.',
+    summary: '진로 고민을 다마고치 형식에 담은 내러티브 게임. 미니게임 6종과 펫 상태, 메신저 대화를 Unity로 구현해 약 두 달 만에 완성했습니다.',
     period: '2025.08.05 – 2025.09.30', team: '2인 (본인 팀 리더)', platform: 'PLAYINIT 공개',
     videos: ['JLEUmAh-7zA'],
     role: '전체 콘셉트·시스템 설계, Unity 프로그래밍 전반, 캐릭터 아트, 빌드·배포. 팀원이 노션에 정리한 미니게임·대사·UI 기획을 데이터와 코드로 구현',
@@ -85,7 +86,35 @@ const projects = [
     links: [['플레이 영상', 'https://youtu.be/jawLBCFsNAY']]
   },
   {
-    id: 'lyria', tier: 'sub', order: 3, category: 'unity',
+    // 근거: C:\Dev\Carden\Docs\Portfolio (비공개). 10층 이후 보스·이야기·16층 아래 내용은 공개하지 않습니다. 출시 성과로 읽히는 표현도 쓰지 않습니다.
+    id: 'cardun', tier: 'main', order: 3, category: 'unity',
+    title: 'Cardun (카르둔)', subtitle: '개발 중 · 턴제 카드 던전 탐험',
+    tags: ['Unity 6', 'C#', '1인 개발', 'AI 활용'],
+    award: '',
+    activity: '개발 중 (출시 전) · Google Play 출시 준비',
+    image: 'assets/cardun-title.png', imageAlt: 'Cardun 로고와 카드 더미가 놓인 보드 위의 검사',
+    tldr: [['내 역할', '기획·규칙 결정 · 출시 범위 조정 · 플레이 검증 · 카드 배치와 문구 · 유닛 그림 수정'], ['AI 활용', '코드 구현의 대부분과 테스트 작성은 Claude Code가 담당'], ['증빙', '플레이 영상 · X 개발 일지']],
+    summary: '칸마다 쌓인 카드 더미를 뒤집고 부수며 출구를 찾는 세로 화면 Android 게임. 기획과 결정, 검증은 제가 맡고 코드는 대부분 AI로 구현하고 있습니다.',
+    period: '2026.11 – 개발 중', team: '1인 (AI 도구 사용)', platform: 'Android (출시 전)',
+    clip: ['assets/cardun-intro.mp4', 'assets/cardun-intro.jpg', '개발 중인 게임 화면 (2026.12, 소리 없음)'],
+    role: '기획과 규칙 결정, 출시 범위 조정, 플레이 확인과 버그 보고, 카드 앞면 배치, 카드 문구 수정, Aseprite로 유닛 그림 수정',
+    features: [
+      ['칸마다 쌓인 카드 더미', '5×5 보드의 칸마다 지형, 몬스터를 부르는 카드, 불 같은 지속 효과가 한 더미로 쌓입니다. [파괴] 카드로 맨 위 지형을 부수면 아래에 있던 지형이 드러나, 길이 열리기도 하고 함정이 나오기도 합니다.', 'assets/cardun-destroy.jpg', '몬스터가 선 칸의 지형을 부수자 아래에서 가시 함정이 드러난 장면'],
+      ['미리 보이는 공격', '[예고]는 적의 다음 공격이 닿을 칸을 먼저 보여 줍니다. 피할지, 공격할지, [집중]이 붙은 예고를 끊을지 고르게 하는 규칙입니다.', 'assets/cardun-omen.jpg', '붉은 칸으로 표시된 공격 예고'],
+      ['화면과 분리한 규칙 코드', '규칙 코드(Core)는 Unity 엔진을 참조하지 않는 순수 C#입니다. 에디터를 켜지 않고도 규칙을 테스트하고, 봇으로 여러 판을 돌려 층별 난이도를 비교할 수 있습니다.'],
+      ['사건 순서대로 재생하는 연출', '카드가 뒤집히기도 전에 몬스터가 먼저 나타나는 문제를 플레이 중에 발견해 바꾼 구조입니다. 규칙이 결과를 사건 목록으로 내보내면 화면이 차례대로 재생합니다.']
+    ],
+    code: [], story: null,
+    collaboration: 'AI가 선택지와 예상 작업량을 내면 제가 고르고, 결정마다 번호를 붙여 기록합니다. 구현된 결과는 에디터와 기기에서 직접 플레이하며 확인합니다. 출시판 캐릭터를 한 명으로 줄이고, 만들던 테마 하나를 출시 뒤로 미룬 것도 이 과정에서 내린 결정입니다.',
+    method: ['다른 작품과 달리 AI가 구현을 주도하는 방식으로 만들고 있습니다.', '제가 한 것: 규칙과 범위 결정, 플레이 검증, 카드 배치와 문구, 유닛 그림 수정, 카드 그림의 러프 구도', 'AI가 한 것: 코드 구현의 대부분, 테스트, 유닛 모델과 소리 합성, 번역 초안'],
+    evidenceImages: [],
+    nextTitle: '남은 일',
+    next: '카드 일러스트와 광고 연결, 실기기 성능 측정, 번역 검수를 마친 뒤 스토어에 제출할 계획입니다.',
+    credit: '배경과 UI 틀, 일부 아이콘은 외부 에셋을 고쳐 썼습니다. UI: Crimson Fantasy GUI — Androx (CC BY 4.0, 수정함) · 일부 아이콘: game-icons.net — Lorc 외 (CC BY 3.0, 수정함)',
+    links: [['개발 일지 · X', 'https://x.com/gninest'], ['첫 소개 글', 'https://x.com/gninest/status/2135749482335941045']]
+  },
+  {
+    id: 'lyria', tier: 'sub', order: 4, category: 'unity',
     title: '리리아와 마법도서관', subtitle: '원소 규칙 책 배치 퍼즐',
     tags: ['Unity', 'C#', '2인 팀 · 프로그래밍 전담'],
     award: 'BUD 게임 콘테스트 최우수상(2등)',
@@ -112,7 +141,7 @@ const projects = [
     links: [['플레이 · itch.io', 'https://gninest.itch.io/ly'], ['플레이 영상', 'https://www.youtube.com/watch?v=Ld0Yu-ibStg'], ['작품 소개', 'https://mandlemandle.com/projects/e9dca2']]
   },
   {
-    id: 'kirby', tier: 'sub', order: 4, category: 'cpp',
+    id: 'kirby', tier: 'sub', order: 5, category: 'cpp',
     title: '별의 커비 모작', subtitle: '도팡일당의 습격 · 2D 액션',
     tags: ['C++', 'WinAPI', '개인'],
     award: '',
@@ -136,7 +165,7 @@ const projects = [
     links: [['플레이 영상', 'https://youtu.be/cqB-xHE5II4'], ['첫 개발 일지 · X', 'https://x.com/gninest/status/2075995152913711236'], ['마지막 시연 · X', 'https://x.com/gninest/status/2081660055334838718']]
   },
   {
-    id: 'popcorn', tier: 'sub', order: 5, category: 'unity',
+    id: 'popcorn', tier: 'sub', order: 6, category: 'unity',
     title: 'PopCorn', subtitle: '2진수 입력 카드 퍼즐',
     tags: ['Unity', 'C#', '개인'],
     award: '',
@@ -166,7 +195,7 @@ const projects = [
     links: [['개발 영상', 'https://youtu.be/ngXkDta6gbc'], ['프로젝트 자료 (PDF)', 'https://drive.google.com/file/d/1lpKq0ZdxiTojbuu7pVT6lR7r1en-n87P/view']]
   },
   {
-    id: 'hori', tier: 'sub', order: 6, category: 'unity',
+    id: 'hori', tier: 'sub', order: 7, category: 'unity',
     title: 'HoriVerti!', subtitle: 'Kenney Jam 2024 출품 · 연결 퍼즐 액션',
     tags: ['Unity', 'C#', '개인', '게임잼'],
     award: '',
@@ -182,7 +211,7 @@ const projects = [
       ['위험과 과부하', '위험 노드에 닿으면 경로가 끝나고 위험 노드가 늘어나며, 누적 8회면 잠시 입력이 막히는 과부하가 걸립니다.']
     ],
     code: [], story: null, collaboration: '', method: '', evidenceImages: [],
-    next: '원본 소스는 남아 있지 않아, 피드백을 반영한 리메이크를 Unity 6으로 새로 만들고 있습니다.',
+    next: '원본 소스는 남아 있지 않아, 피드백을 반영한 리메이크를 Unity 6로 새로 만들고 있습니다.',
     // itch.io 댓글에서 받은 피드백 → 리메이크(Horiverti_Reboot, 진행 중)에서의 대응. done=true는 리메이크에 구현됨, false는 설계 단계
     feedback: [
       ['후반 페이즈가 같은 전략의 반복이 되고, 필승법이 있다', '스테이지별 고정 보스 3종과 강화 선택(로그라이크식), 회로판·파츠의 무작위 구성으로 반복 플레이에 변화를 줌', false],
@@ -192,7 +221,7 @@ const projects = [
     links: [['플레이 · itch.io', 'https://gninest.itch.io/horiverti'], ['플레이 영상', 'https://youtu.be/G9SND7FjTz0'], ['게임잼 출품 기록', 'https://itch.io/jam/kenney-jam-2024/rate/2843969']]
   },
   {
-    id: 'metal', tier: 'sub', order: 7, category: 'unity',
+    id: 'metal', tier: 'sub', order: 8, category: 'unity',
     title: '메탈슬러그6 모작', subtitle: '2D 런앤건 · 초기 Unity 학습작',
     tags: ['Unity', 'C#', '개인'],
     award: '',

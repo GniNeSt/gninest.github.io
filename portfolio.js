@@ -59,6 +59,11 @@ function videoEmbed(ids, start) {
     (multi ? '<p class="detail-note">영상 ' + ids.length + '개가 이어서 재생되고 끝나면 처음부터 반복됩니다.</p>' : '');
 }
 
+// 저장소에 넣은 짧은 세로 영상 [mp4, 포스터, 설명]
+function clipHTML(c) {
+  return '<figure class="clip"><video controls muted loop playsinline preload="none" poster="' + esc(c[1]) + '" src="' + esc(c[0]) + '" aria-label="' + esc(c[2]) + '"></video><figcaption>' + esc(c[2]) + '</figcaption></figure>';
+}
+
 function field(label, value, wide) {
   return value ? '<div class="field' + (wide ? ' wide' : '') + '"><span>' + label + '</span><span>' + esc(value) + '</span></div>' : '';
 }
@@ -100,7 +105,7 @@ function detailHTML(p) {
     (p.award ? '<p class="award">' + esc(p.award) + '</p>' : '') + (p.activity ? '<p class="activity">' + esc(p.activity) + '</p>' : '') +
     (p.tldr ? '<dl class="tldr">' + p.tldr.map(t => '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>').join('') + '</dl>' : '') +
     '<div class="detail-meta">' + field('개발 기간', p.period) + field('팀 구성', p.team) + field('플랫폼', p.platform) + field('담당 범위', p.role, true) + '</div>' +
-    (p.videos ? videoEmbed(p.videos, p.videoStart) : (p.image ? figures([[p.image, p.imageAlt]]) : '')) +
+    (p.clip ? clipHTML(p.clip) : p.videos ? videoEmbed(p.videos, p.videoStart) : (p.image ? figures([[p.image, p.imageAlt]]) : '')) +
     (p.links.length ? '<div class="detail-links">' + p.links.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗</a>').join('') + '</div>' : '') +
     block('핵심 구현', '<ul class="feature-list">' + p.features.map(f => '<li><strong>' + esc(f[0]) + '</strong><br>' + esc(f[1]) +
       (f[2] ? '<figure class="detail-figure feature-shot"><img src="' + esc(f[2]) + '" alt="' + esc(f[3] || f[0]) + '" loading="lazy"><figcaption>' + esc(f[3] || '') + '</figcaption></figure>' : '') + '</li>').join('') + '</ul>') +
@@ -111,7 +116,8 @@ function detailHTML(p) {
     block('코드 발췌', excerptHTML(p.excerpt, false) + (p.extraExcerpts || []).map(x => excerptHTML(x, false)).join('')) +
     block('결과 증빙', figures(p.evidenceImages, 'evidence-grid')) +
     block('개발 방식', methodHTML(p.method)) +
-    block('회고', p.next ? '<p>' + esc(p.next) + '</p>' : '');
+    block(p.nextTitle || '회고', p.next ? '<p>' + esc(p.next) + '</p>' : '') +
+    (p.credit ? '<p class="detail-note credit">' + esc(p.credit) + '</p>' : '');
 }
 
 /* ---------- 상호작용 ---------- */

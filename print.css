@@ -273,3 +273,6 @@ figcaption strong { color: var(--ink); margin-right: 2mm; }
 .method-list { margin: 1.5mm 0 0; padding-left: 4.5mm; display: grid; gap: 1.5mm; font-size: 9.6pt; line-height: 1.6; }
 .method-list code, .pg-code p code { font: 8.6pt Consolas, "D2Coding", monospace; background: #e6e3d7; padding: 0 1mm; }
 .cv-cap .cap-link { font-size: 8pt; font-weight: 500; margin-left: 2.5mm; }
+
+/* 외부 에셋 출처 */
+.credit{font-size:8.5pt;color:#6b6e63;margin-top:3mm}

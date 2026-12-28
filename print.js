@@ -164,7 +164,7 @@ minorProjects.forEach((p, k) => {
   html += page('pg-proj pg-minor',
     '<header class="ph"><p class="eyebrow">' + no + esc(p.subtitle) + '</p><div class="title-row"><h2>' + esc(p.title) + '</h2>' + tags(p.tags) + '</div></header>' +
     '<div class="proj-grid"><div class="col-l"><div class="frame hero"><img src="' + esc(p.image) + '" alt=""></div>' + tldr(p) + meta(p) + linkRow(p) + '</div>' +
-    '<div class="col-r"><h3>핵심 구현</h3>' + features(p.features) +
+    '<div class="col-r"><h3>핵심 구현</h3>' + features(p.features) + (p.credit ? textBlock('역할과 협업', p.collaboration) + '<p class="credit">' + esc(p.credit) + '</p>' : '') +
       ((p.diagrams || []).length ? '<h3>구조</h3>' + p.diagrams.map(dgFig).join('') : '') +
       (p.feedback ? '<h3>플레이 피드백 → 리메이크</h3><p class="fb-intro">' + esc(p.next) + '</p>' + feedbackList(p.feedback) : '') +
     '</div></div>', p.title);

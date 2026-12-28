@@ -228,3 +228,10 @@ h1{margin:16px 0 22px}
 .method-list code,.detail-block p code{font:13.5px Consolas,"D2Coding",monospace;background:#ebe8dd;padding:0 4px}
 .diagram{overflow-x:auto}
 @media(max-width:800px){.diagram .dg[viewBox^="0 0 1000"]{width:900px;max-width:none}.diagram .dg[viewBox^="0 0 520"]{width:560px;max-width:none}}
+
+/* 세로 게임 영상(저장소에 넣은 짧은 클립)과 에셋 출처 */
+.clip{margin:22px 0 0;background:#1d1f19;text-align:center}
+.clip video{display:block;margin:0 auto;height:min(620px,70vh);max-width:100%;aspect-ratio:720/1266}
+.clip figcaption{padding:9px 12px;font-size:13px;color:#d3d4c8}
+.credit{margin-top:26px!important;border-top:1px solid var(--line);padding-top:14px}
+@media print{.clip{display:none}}
