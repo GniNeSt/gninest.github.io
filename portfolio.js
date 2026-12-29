@@ -20,11 +20,11 @@ function renderWorks() {
       '<button class="feature-visual" data-project="' + p.id + '" tabindex="-1" aria-hidden="true">' + (p.image ? '<img src="' + esc(p.cardImage || p.image) + '" alt="" loading="lazy">' : '') + '</button>' +
       '<div class="feature-copy"><h3>' + esc(p.title) + '</h3><p class="feature-sub">' + plain(p.subtitle) + '</p><p>' + esc(p.summary) + '</p>' +
         '<dl class="feature-role">' + (p.award ? '<dt>성과</dt><dd>' + plain(p.award) + '</dd>' : '') + '<dt>역할</dt><dd>' + plain(p.tldr[0][1]) + '</dd><dt>기술</dt><dd>' + esc(tech(p)) + '</dd><dt>기간</dt><dd>' + esc(p.period) + '</dd></dl>' +
-        '<button class="text-button" data-project="' + p.id + '">자세히 보기</button></div></article>').join('');
+        '<button class="text-button" data-project="' + p.id + '" aria-label="' + esc(p.title) + ' 자세히 보기">자세히 보기</button></div></article>').join('');
   $('#project-list').innerHTML = rest.map(p =>
     '<article class="project project-row" data-category="' + p.category + '">' +
       '<button class="row-thumb" data-project="' + p.id + '" tabindex="-1" aria-hidden="true">' + (p.image ? '<img src="' + esc(p.cardImage || p.image) + '" alt="" loading="lazy">' : '') + '</button>' +
-      '<div class="project-title"><h3><button data-project="' + p.id + '">' + esc(p.title) + '</button></h3><p>' + esc(p.summary) + '</p></div>' +
+      '<div class="project-title"><h3><button data-project="' + p.id + '">' + esc(p.title) + '</button></h3><p>' + esc(p.summary) + '</p><button class="text-button" data-project="' + p.id + '" aria-label="' + esc(p.title) + ' 자세히 보기">자세히 보기</button></div>' +
       '<div class="project-desc">' + (p.award ? '<b>' + esc(p.award) + '</b>' : '') + '<span>' + esc(tech(p)) + '</span><span>' + plain(p.team) + '</span><span>' + esc(p.period.replace(/ \(.*/, '')) + '</span></div></article>').join('');
   const count = projects.length;
   $('#count-all').textContent = count;

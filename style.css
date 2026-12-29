@@ -362,3 +362,41 @@ header{max-width:none;padding:0 max(48px,calc((100vw - 1144px)/2))}
   .spec{grid-template-columns:52px 1fr}
 }
 @media(min-width:801px) and (max-width:1050px){.project-row{grid-template-columns:210px 1fr;gap:6px 24px}.row-thumb{grid-row:1 / span 2}.project-desc{grid-column:2}.intro h1{font-size:34px}.intro{gap:32px}}
+/* 자간·글자 종류: 굵기 400/600/700, 크기 14·15·16·22·28·32·44 */
+h1,.intro h1,h2,h3,.feature-copy h3,.project-title h3,.exp h3,.detail-title{letter-spacing:-.02em}
+h1,.brand{font-weight:700}
+nav{font-weight:400}
+.brand,.intro p,.detail-intro{font-size:16px}
+.filters small{font-size:14px}
+.feature-copy h3{font-size:28px}
+.exp h3{font-size:22px}
+.story dt{letter-spacing:0}
+/* 머리글과 본문 왼쪽 선, 상세 창을 열 때 화면 밀림 */
+html{scrollbar-gutter:stable}
+header{padding:0 max(48px,calc((100% - 1144px)/2))}
+/* 이미지 틀을 원본 비율에 맞춰 검은 여백 없애기 */
+.feature-visual[data-project="delver"]{aspect-ratio:590/450}
+.feature-visual[data-project="cardun"]{aspect-ratio:1024/500}
+.row-thumb[data-project="kirby"]{aspect-ratio:800/298}
+.row-thumb[data-project="metal"]{aspect-ratio:574/310}
+.row-thumb[data-project="hori"] img{object-fit:cover}
+.feature-shot img{width:auto;max-width:100%;background:none}
+@media(max-width:800px){header{padding:0 24px}.feature-copy h3{font-size:22px}}
+/* 항목마다 칸 나누기 */
+.featured,.project-row,.exp article{background:#fff;border:1px solid #c6cbc7;padding:24px}
+.featured-list,.project-list{display:grid;gap:20px}
+.project-list{margin-top:20px;border-top:0}
+.project-row{grid-template-columns:256px minmax(0,1fr) 200px}
+.project-title .text-button{margin-top:12px}
+.exp{gap:20px}
+.exp-side{gap:20px;align-content:stretch}
+@media(max-width:800px){
+  .featured,.project-row,.exp article{padding:16px}
+  .featured-list,.project-list,.exp,.exp-side{gap:16px}
+  .project-list{margin-top:16px}
+  .project-row{grid-template-columns:1fr}
+  .project-title{display:contents}
+  .project-title h3,.project-title p{margin:0}
+  .project-title .text-button{order:1;justify-self:start;margin:4px 0 0}
+}
+@media(min-width:801px) and (max-width:1050px){.project-row{grid-template-columns:210px 1fr}}
