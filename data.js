@@ -103,7 +103,7 @@ const projects = [
     tags: ['Unity', 'C#', '2인 팀 · 프로그래밍 전담'],
     award: 'BUD 게임 콘테스트 최우수상(2등)',
     image: 'assets/lyria-rules.jpg', imageAlt: '리리아와 마법도서관 플레이 화면 — 규칙 목록과 책장',
-    tldr: [['내 역할', '2인 팀의 프로그래밍 전담 · 캐릭터·로고·UI 아트'], ['핵심 성과', 'BUD 게임 콘테스트 최우수상(2등) · 원소별 인접 규칙 판정과 위반 피드백'], ['증빙', 'itch.io 플레이 · 플레이 영상']],
+    tldr: [['내 역할', '2인 팀의 프로그래밍 전담 · 캐릭터·로고·UI 아트'], ['핵심 성과', 'BUD 게임 콘테스트 최우수상(2등) · 원소별 인접 규칙 판정과 위반 피드백'], ['증빙', '플레이 영상']],
     excerpt: EXCERPTS.lyria,
     summary: '원소마다 다른 규칙을 가진 마법서를 책장에 정리하는 퍼즐. 규칙 판정과 위반 피드백을 구현했습니다.',
     period: '2025.01.20 – 2025.03.05', team: '2인 (기획 1 · 프로그래밍 1)', platform: 'PC · Web',
@@ -121,7 +121,7 @@ const projects = [
     method: '', evidenceImages: [],
     pdfOnlyImages: [['private/lyria-award.webp', 'BUD 게임 콘테스트 최우수상(2등) 시상']],
     next: '대사와 진행이 코드에 직접 들어 있어, 데이터로 분리하고 판정을 이벤트 기반으로 바꾸는 것을 다음 개선 방향으로 보고 있습니다.',
-    links: [['플레이 · itch.io', 'https://gninest.itch.io/ly'], ['플레이 영상', 'https://www.youtube.com/watch?v=Ld0Yu-ibStg'], ['작품 소개', 'https://mandlemandle.com/projects/e9dca2']]
+    links: [['플레이 영상', 'https://www.youtube.com/watch?v=Ld0Yu-ibStg'], ['작품 소개', 'https://mandlemandle.com/projects/e9dca2']]
   },
   {
     id: 'kirby', tier: 'sub', order: 5, category: 'cpp',
